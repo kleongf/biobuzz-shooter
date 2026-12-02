@@ -93,6 +93,32 @@ default.
 
 Each takes `--quick` for a coarse run. Saved results are in `results/`.
 
+### Does the aim point depend on approach angle?
+
+A little, and only from the side. `results/aim_vs_angle.csv` searched aim
+points across the opening at 20, 32, 44 and 56 in, from 0 to 60 deg off-axis,
+for both balls. It then re-scored the winner and the default centre aim on
+2,000 fresh noisy shots.
+
+- Within 15 deg of head-on, the centre aim is best. The search's "winner"
+  scores 0 to 2.8 points worse than centre on fresh shots, which sets the
+  noise floor of this comparison.
+- From 30 deg and wider, at 32 in and beyond, aiming 1 to 3 in toward the
+  near side of the opening (the side the robot is on) beat the centre aim in
+  all 18 cases, by 1.4 to 4.3 points. The gain is largest around 45 deg.
+- The best height does not move with angle. It is 6 in up the face (58.7 in
+  above the TILES) almost everywhere, slightly below the 6.7 in default.
+
+Why: the opening face is tilted 30 deg. From the side, a ball that arrives
+high crosses the face further back, which is also further across. Speed noise
+therefore spreads balls diagonally toward the far side, and the pentagon
+narrows toward its top. Aiming toward the near side recentres that spread.
+
+In practice: when the shooter is 30 deg or more off the opening's facing
+direction, move the floor aim point about 2 in toward the robot's side along
+the HIVE axis (x). The bundled table was built with the centre aim, so its
+hood angles and RPS assume the centre.
+
 ## Tests
 
 ```bash
